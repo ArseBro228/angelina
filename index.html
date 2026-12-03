@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С днём рождения, Ангелина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender, warm, a little playful
+   IDEA a handmade birthday card: a wax-sealed envelope with a letter, a polaroid, a cake, a winter road to her
+   PICTURE the envelope that opens and lets the letter rise; later number candles 1 and 9 to blow out
+   COLOUR blush #fde7ea ground, wine #4a0d24 ink, raspberry #e0356b accent, candle gold #f5b942
+   TYPE Marck Script (handwritten, Cyrillic) display + Nunito text
+   LAYOUT phone first: one idea per screen, stacked; on a laptop the same column, centred at 560px */
+:root{color-scheme:light;--bg:#fde7ea;--blush2:#f9d3da;--ink:#4a0d24;--soft:#8a4a5e;--rasp:#e0356b;--wine:#3b0a1d;--gold:#f5b942;--paper:#fffaf7}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h2{font:400 clamp(40px,11vw,54px)/1.05 "Marck Script",cursive;margin:0 0 .3em;text-wrap:balance}
+.band{padding-block:clamp(56px,9vw,96px);padding-left:max(6vw,18px,env(safe-area-inset-left,0px));padding-right:max(6vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto}
+.lead{color:var(--soft);margin:0 0 28px}
+.btn{font:800 16px/1 Nunito,sans-serif;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--rasp);color:#fff;cursor:pointer;box-shadow:0 5px 0 #a81e4c;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a81e4c}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="h" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6l1 1.6 1-1.6c.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></defs></svg>
+<canvas id="fx"></canvas>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#fff4f6 0%,var(--bg) 55%,var(--blush2) 100%);padding:max(40px,env(safe-area-inset-top,0px)) 18px max(40px,env(safe-area-inset-bottom,0px))}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.hearts svg{position:absolute;bottom:-50px;fill:var(--rasp);opacity:.16;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120svh) rotate(30deg)}}
+.hero-in{position:relative;z-index:1;width:100%}
+.hero h1{font:400 clamp(54px,15vw,88px)/1 "Marck Script",cursive;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.sub{color:var(--soft);margin:0 auto 34px;max-width:22em}
+.stage{transition:padding-top .7s cubic-bezier(.2,.8,.2,1) .25s}
+.hero.opened .stage{padding-top:calc(min(78vw,330px)*.42)}
+.env{position:relative;display:block;width:min(78vw,330px);aspect-ratio:3/2;margin:0 auto 34px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.env>span{position:absolute;pointer-events:none}
+.e-shadow{left:6%;right:6%;bottom:-16px;height:20px;background:rgba(74,13,36,.2);border-radius:50%;filter:blur(7px)}
+.e-back{inset:0;border-radius:12px;background:#b81f4b;z-index:0}
+.e-letter{left:7%;right:7%;top:7%;height:86%;background:var(--paper);border-radius:8px;padding:14px 10px;z-index:1;box-shadow:0 -3px 12px rgba(74,13,36,.12);transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s}
+.hero.opened .e-letter{transform:translateY(-58%)}
+.e-letter b{display:block;font:400 27px/1.15 "Marck Script",cursive;color:var(--ink)}
+.e-letter small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.e-front{inset:0;border-radius:12px;background:linear-gradient(160deg,#f3698f,#e0356b);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.e-flap{left:0;right:0;top:0;height:60%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#cf2858,#ee5a85);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;transition:transform .6s ease,z-index 0s .3s}
+.hero.opened .e-flap{transform:rotateX(180deg);z-index:0}
+.seal{left:50%;top:60%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8183f,#6d0a26);box-shadow:0 3px 0 #4d061a;display:grid;place-items:center;z-index:4;transition:transform .35s,opacity .35s}
+.seal svg{width:30px;height:30px;fill:#e8628a}
+.hero.opened .seal{transform:scale(.3);opacity:0}
+</style>
+<header class="hero" id="top">
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1>С днём рождения, <span>Ангелина!</span></h1>
+    <p class="sub">Зайка, я приготовил для тебя маленький сюрприз. Нажми на конверт.</p>
+    <div class="stage">
+      <button class="env" id="env" type="button" aria-expanded="false" aria-label="Открыть конверт">
+        <span class="e-shadow"></span>
+        <span class="e-back"></span>
+        <span class="e-letter"><b>Моей зайке</b><small>Листай вниз, там много всего</small></span>
+        <span class="e-front"></span>
+        <span class="e-flap"></span>
+        <span class="seal"><svg viewBox="0 0 24 24"><use href="#h"/></svg></span>
+      </button>
+    </div>
+    <button class="btn" id="open" type="button">Открыть письмо</button>
+  </div>
+</header>
+
+<style>
+.paper{position:relative;background-color:var(--paper);background-image:repeating-linear-gradient(180deg,transparent 0 37px,#f2d9df 37px 38px);background-position:0 24px;border-radius:6px;padding:30px 22px 26px;transform:rotate(-1.2deg);box-shadow:0 22px 40px -22px rgba(74,13,36,.45)}
+.paper::before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:26px;margin-left:-60px;background:rgba(245,185,66,.6);transform:rotate(2deg)}
+.paper p{font:400 23px/38px "Marck Script",cursive;margin:0 0 38px}
+.paper .sig{text-align:right;margin:0}
+.sig svg{width:22px;height:22px;fill:var(--rasp);vertical-align:-3px;margin-left:6px}
+</style>
+<section class="band" id="letter">
+  <div class="wrap">
+    <h2>Письмо для тебя</h2>
+    <div class="paper">
+      <p>Зайка моя!</p>
+      <p>Сегодня тебе 19, и мне очень хочется, чтобы ты читала это и улыбалась.</p>
+      <p>Мы вместе с 30 августа 2024 года. За это время было всякое, и сложные периоды тоже, но мы снова рядом, и я дорожу этим больше всего на свете.</p>
+      <p>Спасибо тебе за каждый созвон, за каждое сообщение и за то, что ты ждёшь меня через все эти километры. Ты делаешь меня счастливее, даже когда мы далеко друг от друга.</p>
+      <p>Я желаю тебе, чтобы этот год был лёгким и радостным, чтобы рядом были люди, которые тебя ценят, и чтобы сбывались мечты, даже самые смелые. А я сделаю всё, чтобы мы виделись чаще.</p>
+      <p>С днём рождения, Ангелина. Я тебя очень люблю.</p>
+      <p class="sig">Твой мышьяк<svg viewBox="0 0 24 24"><use href="#h"/></svg></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.memo{background:var(--blush2)}
+.pola{width:min(84vw,360px);margin:6px auto 34px;background:#fff;padding:12px 12px 0;border-radius:4px;transform:rotate(1.6deg);box-shadow:0 24px 40px -22px rgba(74,13,36,.55)}
+.pola img{display:block;width:100%;height:auto;border-radius:2px;background:#5a1030}
+.pola figcaption{font:400 26px/1 "Marck Script",cursive;text-align:center;padding:16px 0 18px}
+.memo p{margin:0 0 16px}
+</style>
+<section class="band memo" id="memory">
+  <div class="wrap">
+    <h2>Наши два дня</h2>
+    <figure class="pola">
+      <img src="photo.jpg" alt="Мы с тобой в августе" width="720" height="1073" loading="lazy">
+      <figcaption>Август 2026</figcaption>
+    </figure>
+    <p>В августе я наконец приехал, и у нас было всего два дня. Пара часов прогулок, но я помню каждую минуту: как мы гуляли, как сидели рядом и никуда не спешили, как целовались и просто радовались, что мы вместе.</p>
+    <p>Это одни из самых дорогих воспоминаний в моей жизни. И это только начало.</p>
+  </div>
+</section>
+
+<style>
+.reasons{padding-left:0;padding-right:0}
+.reasons .wrap{padding:0 18px}
+.deck{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50% - min(39vw,150px)) 26px;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,300px);scroll-snap-align:center;min-height:320px;border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 26px -16px rgba(74,13,36,.45)}
+.badge{position:relative;width:60px;height:60px}
+.badge svg{width:100%;height:100%;fill:var(--rasp)}
+.badge span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.card p{margin:0;font-size:21px;line-height:1.4;font-weight:600}
+.dnav{display:flex;align-items:center;justify-content:center;gap:18px}
+.arrow{width:50px;height:50px;border-radius:50%;border:2px solid var(--rasp);background:transparent;color:var(--rasp);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.arrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.arrow:disabled{opacity:.3;cursor:default}
+#cnt{font-weight:800;min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<section class="band reasons" id="reasons">
+  <div class="wrap">
+    <h2>За что я тебя люблю</h2>
+    <p class="lead">Листай карточки. Причин на самом деле гораздо больше, но сюда поместились только восемь.</p>
+  </div>
+  <div class="deck" id="deck" tabindex="0" aria-label="Карточки с причинами"></div>
+  <div class="dnav">
+    <button class="arrow" id="prev" type="button" aria-label="Предыдущая"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="cnt" aria-live="polite">1 из 8</span>
+    <button class="arrow" id="next" type="button" aria-label="Следующая"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<style>
+.cakeb{background:radial-gradient(90% 60% at 50% 58%,#5e1331 0%,var(--wine) 72%);color:#ffe9ee;text-align:center}
+.cakeb h2{color:#fff}
+.cakeb .lead{color:#f3b7c6;margin-bottom:12px}
+.cake{display:block;width:100%;max-width:400px;margin:0 auto;overflow:visible}
+.candle{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.candle:focus-visible .hit{stroke:var(--gold);stroke-width:2;stroke-dasharray:4 4}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate;transition:opacity .25s,transform .25s}
+.candle:nth-child(even) .flame{animation-duration:.85s}
+@keyframes fl{to{transform:scale(.88,1.1) skewX(4deg)}}
+.glow{transition:opacity .3s}
+.out .flame{animation:none;transform:scale(.2);opacity:0}
+.out .glow{opacity:0}
+.smoke{opacity:0}
+.out .smoke{animation:puff 1.5s ease-out forwards}
+@keyframes puff{0%{opacity:.85;transform:translateY(0)}100%{opacity:0;transform:translateY(-24px)}}
+.status{min-height:1.6em;font-weight:800;font-size:18px;margin:16px 0 18px;color:#fff}
+.ghost{background:transparent;border:2px solid #f3b7c6;box-shadow:none;color:#ffe9ee}
+</style>
+<section class="band cakeb" id="cake-band">
+  <div class="wrap">
+    <h2>Тебе 19!</h2>
+    <p class="lead">Закрой глаза, загадай самое заветное и задуй свечи: просто нажимай на огоньки.</p>
+    <svg class="cake" id="cake" viewBox="0 30 320 252" aria-label="Торт со свечами 1 и 9"></svg>
+    <p class="status" id="status" aria-live="polite"></p>
+    <button class="btn ghost" id="relight" type="button" hidden>Зажечь заново</button>
+  </div>
+</section>
+
+<style>
+.road{display:block;width:100%;height:auto;border-radius:22px;margin:4px 0 26px;background:#ffd9e2}
+.car{animation:drive 7s ease-in-out infinite}
+@keyframes drive{0%{transform:translateX(-190px)}72%,100%{transform:translateX(108px)}}
+.trip p{margin:0 0 16px}
+</style>
+<section class="band trip" id="trip">
+  <div class="wrap">
+    <h2>Скоро приеду</h2>
+    <svg class="road" id="road" viewBox="0 0 360 150" role="img" aria-label="Машина едет по зимней дороге к домику с сердечком"></svg>
+    <p>Этой зимой я сдаю на права и приеду к тебе сам, на своей машине. Километры между нами ненадолго.</p>
+    <p>А пока держи купоны: они пригодятся, когда я буду рядом.</p>
+  </div>
+</section>
+
+<style>
+.coup{background:var(--blush2)}
+.tix{display:grid;gap:16px}
+.tix article{display:grid;grid-template-columns:72px minmax(0,1fr);background:#fff;border-radius:18px;--m:radial-gradient(circle 11px at 72px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 72px 100%,#0000 97%,#000) bottom/100% 51% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.stub{display:grid;place-items:center;background:#ffe3ea;color:var(--rasp);border-right:2px dashed #f2b3c3;transition:background .3s,color .3s}
+.stub svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb{padding:16px 16px 16px 18px}
+.tb h3{margin:0;font-size:19px;line-height:1.25;font-weight:800}
+.tb p{margin:4px 0 12px;font-size:15px;color:var(--soft);line-height:1.45}
+.use{font:800 15px/1 Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--rasp);background:transparent;color:var(--rasp);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.used .stub{background:var(--rasp);color:#fff}
+.used .use{background:var(--rasp);color:#fff;cursor:default}
+</style>
+<section class="band coup" id="coupons">
+  <div class="wrap">
+    <h2>Купоны для зайки</h2>
+    <p class="lead">Выбирай любой, жми «Использовать» и показывай мне экран. Я обязан исполнить.</p>
+    <div class="tix" id="tix"></div>
+  </div>
+</section>
+
+<style>
+.fin{background:linear-gradient(180deg,var(--rasp),#b8174a);color:#fff;text-align:center}
+.fin h2{color:#fff;font-size:clamp(54px,15vw,78px)}
+.bh{position:relative;display:block;width:150px;height:140px;margin:0 auto 10px;padding:0;border:0;background:none;cursor:pointer;animation:beat 1.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.bh svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.1)}26%{transform:scale(1.05)}}
+.fin p{max-width:25em;margin:0 auto 10px;color:#ffe3ea}
+#since{font-weight:800;color:#fff;font-size:19px;margin-bottom:18px}
+#since b{display:block;font:400 clamp(56px,16vw,76px)/1 "Marck Script",cursive;margin:2px 0}
+#hugs{min-height:1.6em;font-weight:800;color:#fff}
+.sign{font:400 34px/1.1 "Marck Script",cursive;color:#fff!important;margin-top:26px!important}
+.aka{font-size:15px}
+footer{background:#b8174a;color:#ffd0dc;text-align:center;font-size:14px;padding:0 18px max(30px,env(safe-area-inset-bottom,0px))}
+</style>
+<section class="band fin" id="love">
+  <div class="wrap">
+    <button class="bh" id="hug" type="button" aria-label="Отправить обнимашку">
+      <svg viewBox="0 0 24 24"><use href="#h" fill="#8e0f37" transform="translate(0 .9)"/><use href="#h" fill="#fff"/></svg>
+    </button>
+    <h2>Я тебя люблю</h2>
+    <p id="since">Мы вместе с 30 августа 2024 года</p>
+    <p>Нажми на сердце: каждое нажатие отправляет тебе обнимашку. Настоящие выдам лично, сколько захочешь.</p>
+    <p id="hugs" aria-live="polite"></p>
+    <p class="sign">Твой мышьяк</p>
+    <p class="aka">он же мышка, он же Арсен</p>
+  </div>
+</section>
+<footer>Сделано с любовью специально для Ангелины</footer>
+
+<script>
+{
+/* ---- настройки ---- */
+const SINCE = [2024, 8, 30];   // с какого дня вы вместе
+const DIGITS = '19';           // свечи-цифры на торте
+const REASONS = [
+  'Твоя улыбка. Даже через экран она делает мой день лучше.',
+  'Ты ждёшь меня, сколько бы километров между нами ни было.',
+  'С тобой даже обычный созвон ощущается как свидание.',
+  'Ты зовёшь меня мышьяком, и мне это почему-то ужасно нравится.',
+  'Ты веришь в меня, даже когда я сам в себе сомневаюсь.',
+  'Наши два дня в августе. Я до сих пор помню каждую минуту.',
+  'Ты заботишься обо мне, даже на расстоянии.',
+  'Просто потому что ты это ты. И другой такой нет.'
+];
+const COUP = [
+  ['Свидание на моей машине', 'Как только сдам на права, приеду и повезу тебя куда захочешь.', 'car'],
+  ['Безлимитные обнимашки', 'При встрече. Срок годности не ограничен.', 'hug'],
+  ['Созвон до утра', 'Сколько захочешь, хоть до рассвета.', 'phone'],
+  ['Одно желание', 'Любое, и без лишних вопросов.', 'star']
+];
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plural = (n, f) => { const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2]; };
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* floating hearts */
+$('#hearts').innerHTML = Array.from({length: 14}, () => {
+  const s = (14 + rnd() * 26) | 0;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="left:${(rnd() * 96).toFixed(1)}%;animation-duration:${(11 + rnd() * 10).toFixed(1)}s;animation-delay:-${(rnd() * 20).toFixed(1)}s"><use href="#h"/></svg>`;
+}).join('');
+
+/* confetti */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let P = [], raf = 0, dpr = 1;
+const size = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+size();
+addEventListener('resize', size);
+const COLS = ['#e0356b', '#f5b942', '#ff8fab', '#ffffff', '#ffc2d1', '#b5174a'];
+function heartPath(s) {
+  cx.beginPath(); cx.moveTo(0, -s * .25);
+  cx.bezierCurveTo(-s * .5, -s * .75, -s * 1.1, -s * .1, 0, s * .6);
+  cx.bezierCurveTo(s * 1.1, -s * .1, s * .5, -s * .75, 0, -s * .25);
+  cx.fill();
+}
+function tick() {
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.clearRect(0, 0, cv.width, cv.height);
+  P = P.filter(p => p.life < p.max);
+  for (const p of P) {
+    p.life++; p.vx *= .985; p.vy = p.vy * .985 + p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.translate(p.x, p.y);
+    cx.rotate(p.h ? p.vx * .05 : p.r);
+    cx.globalAlpha = Math.max(0, 1 - p.life / p.max);
+    cx.fillStyle = p.c;
+    if (p.h) heartPath(p.s); else cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+  }
+  cx.globalAlpha = 1;
+  raf = P.length ? requestAnimationFrame(tick) : 0;
+}
+function burst(x, y, n, kind) {
+  const love = kind === 'love';
+  if (reduce) n = Math.min(n, 14);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = love ? 1 + Math.random() * 3 : 3 + Math.random() * 7, h = love || Math.random() < .35;
+    P.push({x, y, vx: Math.cos(a) * v, vy: love ? -2 - Math.random() * 4 : Math.sin(a) * v - 3, g: love ? -.02 : .16,
+      r: Math.random() * 6.3, vr: (Math.random() - .5) * .3, s: love ? 12 + Math.random() * 12 : h ? 8 + Math.random() * 6 : 6 + Math.random() * 5,
+      c: love ? ['#ffffff', '#ffd0dc', '#ff8fab'][i % 3] : COLS[i % COLS.length], h, life: 0, max: 70 + Math.random() * 60});
+  }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+const burstAt = (el, n, kind, fy = .5) => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * fy, n, kind); };
+
+/* music box: Happy Birthday (1893 melody) */
+const TUNE = [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+const SEMI = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11};
+const freq = n => 440 * 2 ** ((12 * (+n[1] + 1) + SEMI[n[0]] - 69) / 12);
+let ac = null;
+function tone(f, t, d) {
+  const g = ac.createGain(), o = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
+  o.type = 'sine'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 4.01; g2.gain.value = .1;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ac.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .01);
+  g.gain.exponentialRampToValueAtTime(.001, t + Math.max(d, .5) + .6);
+  o.start(t); o2.start(t); o.stop(t + d + 1.3); o2.stop(t + d + 1.3);
+}
+function song() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.resume) ac.resume();
+    let t = ac.currentTime + .15; const B = .36;
+    for (const [n, b] of TUNE) { tone(freq(n), t, b * B); t += b * B; }
+  } catch (e) {}
+}
+
+/* envelope */
+const hero = $('.hero'), env = $('#env'), openBtn = $('#open');
+let opened = false;
+function openEnv() {
+  if (opened) { $('#letter').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); return; }
+  opened = true;
+  hero.classList.add('opened');
+  env.setAttribute('aria-expanded', 'true');
+  openBtn.textContent = 'Читать письмо';
+  setTimeout(() => burstAt(env, 90, 'mix', .1), reduce ? 0 : 500);
+}
+env.addEventListener('click', openEnv);
+openBtn.addEventListener('click', openEnv);
+
+/* reasons deck */
+const TINTS = ['#ffffff', '#ffe3ea', '#ffe6d8', '#fff2d6'];
+const deck = $('#deck');
+deck.innerHTML = REASONS.map((t, i) => `<article class="card" style="background:${TINTS[i % 4]}"><div class="badge"><svg viewBox="0 0 24 24"><use href="#h"/></svg><span>${i + 1}</span></div><p>${t}</p></article>`).join('');
+const cards = [...deck.children], prev = $('#prev'), next = $('#next'), cnt = $('#cnt');
+let cur = 0, st = 0;
+const near = () => {
+  const c = deck.scrollLeft + deck.clientWidth / 2; let b = 0, bd = 1e9;
+  cards.forEach((k, i) => { const d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - c); if (d < bd) { bd = d; b = i; } });
+  return b;
+};
+const upd = () => { cur = near(); cnt.textContent = `${cur + 1} из ${cards.length}`; prev.disabled = cur === 0; next.disabled = cur === cards.length - 1; };
+const go = i => {
+  i = Math.max(0, Math.min(cards.length - 1, i)); const k = cards[i];
+  deck.scrollTo({left: k.offsetLeft - (deck.clientWidth - k.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'});
+};
+deck.addEventListener('scroll', () => { cancelAnimationFrame(st); st = requestAnimationFrame(upd); }, {passive: true});
+prev.addEventListener('click', () => go(cur - 1));
+next.addEventListener('click', () => go(cur + 1));
+deck.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+});
+upd();
+
+/* cake with number candles */
+const cake = $('#cake');
+const rimY = (c, cy, rx, ry, x) => cy + ry * Math.sqrt(Math.max(0, 1 - ((x - c) / rx) ** 2));
+const drips = (c, cy, rx, ry) => { let o = ''; for (let x = c - rx + 7; x <= c + rx - 7; x += 13) { const l = 5 + rnd() * 18, y = rimY(c, cy, rx, ry, x); o += `<rect x="${(x - 5).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="10" height="${(l + 9).toFixed(1)}" rx="5" fill="#fff6f8"/>`; } return o; };
+const pearls = (c, cy, rx, ry) => { let o = ''; for (let x = c - rx + 6; x <= c + rx - 6; x += 13) o += `<circle cx="${x.toFixed(1)}" cy="${rimY(c, cy, rx, ry, x).toFixed(1)}" r="4" fill="#fff"/>`; return o; };
+const spr = (x0, x1, y0, y1, n) => { let o = ''; const C = ['#f5b942', '#ffffff', '#7a0f2e', '#ffe08a']; for (let i = 0; i < n; i++) { const x = (x0 + rnd() * (x1 - x0)).toFixed(1), y = (y0 + rnd() * (y1 - y0)).toFixed(1); o += `<rect x="${x}" y="${y}" width="7" height="2.6" rx="1.3" fill="${C[i % 4]}" transform="rotate(${(rnd() * 180) | 0} ${x} ${y})"/>`; } return o; };
+const DPATH = {
+  '0': 'M0-54A12 27 0 1 0 0 0A12 27 0 1 0 0-54Z',
+  '1': 'M-9-42L3-54V0',
+  '2': 'M-11-42Q-10-54 0-54Q12-54 12-42Q12-32 0-20L-12 0H12',
+  '3': 'M-11-48Q-6-54 0-54Q12-54 12-42Q12-29-2-29Q12-29 12-14Q12 0 0 0Q-8 0-12-6',
+  '4': 'M6 0V-54L-13-16H13',
+  '5': 'M11-54H-9L-11-31Q-6-35 1-35Q13-35 13-18Q13 0 0 0Q-8 0-12-6',
+  '6': 'M9-52Q4-54 0-54Q-13-54-13-30V-14Q-13 0 0 0Q13 0 13-14Q13-28 0-28Q-13-28-13-16',
+  '7': 'M-12-54H12L-3 0',
+  '8': 'M0-29A11 12.5 0 1 1 0-54A11 12.5 0 1 1 0-29ZM0-29A13 14.5 0 1 0 0 0A13 14.5 0 1 0 0-29Z',
+  '9': 'M12-40A12 12 0 1 0-12-40A12 12 0 1 0 12-40M12-40V-10Q12 0 1 0Q-8 0-11-6'
+};
+const WICK = {'1': [3, -59], '4': [6, -59], '5': [1, -59], '9': [0, -57]};
+const N = DIGITS.length;
+let candles = '';
+[...DIGITS].forEach((dg, i) => {
+  const x = 160 + (i - (N - 1) / 2) * 46, path = DPATH[dg] || 'M0-50V0', [wx, wy] = WICK[dg] || [0, -55];
+  candles += `<g class="candle" transform="translate(${x} 138)" tabindex="0" role="button" aria-label="Задуть свечу ${dg}">
+    <rect class="hit" x="-24" y="-112" width="48" height="118" rx="10" fill="transparent"/>
+    <path d="${path}" fill="none" stroke="#b8174a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${path}" fill="none" stroke="url(#st${i % 2})" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M${wx} ${wy}v-7" stroke="#3a1f24" stroke-width="1.8" stroke-linecap="round"/>
+    <circle class="glow" cx="${wx}" cy="${wy - 20}" r="24" fill="url(#gl)"/>
+    <g transform="translate(${wx} ${wy - 6})"><g class="flame"><path d="M0 0C-7-5-6.5-14 0-24C6.5-14 7-5 0 0Z" fill="#f5b942"/><path d="M0-1C-3.5-4-3-9 0-14C3-9 3.5-4 0-1Z" fill="#fff4c7"/></g></g>
+    <path class="smoke" d="M${wx} ${wy - 10}c-4-5 4-9 0-14s4-9 0-14" stroke="#e6d3d9" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>`;
+});
+cake.innerHTML = `<defs>
+  <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset="1" stop-color="#f38aa8"/></linearGradient>
+  <linearGradient id="gt" x1="0" x2="1"><stop offset="0" stop-color="#ffa4ba"/><stop offset="1" stop-color="#e6507a"/></linearGradient>
+  <radialGradient id="gl"><stop offset="0" stop-color="#ffd36b" stop-opacity=".6"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+  <pattern id="st0" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="#e0356b"/></pattern>
+  <pattern id="st1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="8" fill="#f5b942"/><rect width="3.5" height="8" fill="#fff"/></pattern>
+</defs>
+<ellipse cx="160" cy="274" rx="152" ry="16" fill="#000" opacity=".28"/>
+<ellipse cx="160" cy="265" rx="146" ry="17" fill="#e9cdd6"/>
+<ellipse cx="160" cy="262" rx="146" ry="15" fill="#fff"/>
+<path d="M40 196V258A120 15 0 0 0 280 258V196Z" fill="url(#gb)"/>
+${spr(52, 268, 222, 256, 26)}
+<ellipse cx="160" cy="196" rx="121" ry="16" fill="#fff6f8"/>
+${drips(160, 196, 121, 16)}
+${pearls(160, 258, 120, 15)}
+<path d="M78 132V190A82 11 0 0 0 242 190V132Z" fill="url(#gt)"/>
+${spr(88, 232, 156, 190, 14)}
+<ellipse cx="160" cy="132" rx="83" ry="12" fill="#fff6f8"/>
+${drips(160, 132, 83, 12)}
+${pearls(160, 190, 82, 11)}
+${candles}`;
+
+const status = $('#status'), relight = $('#relight');
+let lit = N;
+const say = () => { status.textContent = lit === N ? 'Нажимай на огоньки' : lit === 1 ? 'Осталась последняя свеча!' : `Осталось ${lit} ${plural(lit, ['свеча', 'свечи', 'свечей'])}`; };
+function win() {
+  status.textContent = 'Ура! Желание загадано, и оно обязательно сбудется.';
+  relight.hidden = false;
+  burstAt(cake, 150, 'mix', .3);
+  song();
+}
+cake.querySelectorAll('.candle').forEach(g => {
+  const f = () => {
+    if (g.classList.contains('out')) return;
+    g.classList.add('out'); g.setAttribute('aria-label', 'Свеча задута');
+    lit--; if (lit) say(); else win();
+  };
+  g.addEventListener('click', f);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+});
+relight.addEventListener('click', () => {
+  cake.querySelectorAll('.candle').forEach((g, i) => { g.classList.remove('out'); g.setAttribute('aria-label', `Задуть свечу ${DIGITS[i]}`); });
+  lit = N; relight.hidden = true; say();
+});
+say();
+
+/* winter road */
+let snow = '';
+for (let i = 0; i < 34; i++) snow += `<circle cx="${(rnd() * 360).toFixed(1)}" cy="${(rnd() * 80).toFixed(1)}" r="${(1 + rnd() * 1.8).toFixed(1)}" fill="#fff" opacity="${(.6 + rnd() * .4).toFixed(2)}"/>`;
+const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-4" width="4" height="8" fill="#5a1030"/><path d="M0-40L13-16H-13Z" fill="#7a1a3e"/><path d="M0-30L16-4H-16Z" fill="#6d1534"/><path d="M0-40L6-29L0-31L-6-29Z" fill="#fff"/><path d="M0-30L7-18L0-20L-7-18Z" fill="#fff"/></g>`;
+$('#road').innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4d2"/><stop offset="1" stop-color="#ffeef2"/></linearGradient></defs>
+<rect width="360" height="150" fill="url(#sky)"/>
+<circle cx="300" cy="30" r="14" fill="#fff6e0"/>
+${snow}
+<path d="M0 92Q90 52 180 82T360 70V150H0Z" fill="#fbdde5"/>
+${pine(54, 100, 1)}${pine(80, 104, .75)}${pine(250, 96, .85)}
+<path d="M0 104Q70 84 140 100T280 98T360 100V150H0Z" fill="#fff"/>
+<g><rect x="296" y="80" width="44" height="34" fill="#ffe9d6"/><path d="M290 82L318 60L346 82Z" fill="#7a0f2e"/><path d="M288 83L318 58L348 83L344 84L318 63L292 84Z" fill="#fff"/>
+<rect x="305" y="88" width="15" height="13" rx="2" fill="#f5b942"/><use href="#h" fill="#e0356b" transform="translate(307 88) scale(.46)"/><rect x="325" y="96" width="10" height="18" rx="1.5" fill="#b8174a"/></g>
+<rect y="112" width="360" height="20" fill="#cfa2b0"/>
+<line x1="0" y1="122" x2="360" y2="122" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+<rect y="132" width="360" height="18" fill="#fff"/>
+<g transform="translate(110 97)"><g class="car">
+  <path d="M58 15L92 6V26Z" fill="#f5b942" opacity=".28"/>
+  <path d="M4 20V17Q4 12 10 11L18 4Q20 2 24 2H38Q42 2 45 5L51 11Q58 12 58 17V20Z" fill="#e0356b"/>
+  <path d="M20 6H30V11H15Z" fill="#ffe3ea"/><path d="M33 6H40Q42 6 44 8L47 11H33Z" fill="#ffe3ea"/>
+  <circle cx="56" cy="15" r="1.8" fill="#f5b942"/>
+  <circle cx="16" cy="21" r="5" fill="#3b0a1d"/><circle cx="16" cy="21" r="2" fill="#f2d9df"/>
+  <circle cx="46" cy="21" r="5" fill="#3b0a1d"/><circle cx="46" cy="21" r="2" fill="#f2d9df"/>
+</g></g>`;
+
+/* coupons */
+const ICON = {
+  car: '<path d="M3 16v-3.5L5.2 7.5A2 2 0 0 1 7 6.3h10a2 2 0 0 1 1.8 1.2L21 12.5V16M3 12.5h18M10 16h4"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',
+  hug: '<use href="#h" fill="currentColor" stroke="none"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>'
+};
+let used = {};
+try { used = JSON.parse(localStorage.getItem('bday-coupons') || '{}') || {}; } catch (e) {}
+const tix = $('#tix');
+tix.innerHTML = COUP.map(([t, d, ic], i) => `<article id="c${i}"><div class="stub"><svg viewBox="0 0 24 24">${ICON[ic]}</svg></div><div class="tb"><h3>${t}</h3><p>${d}</p><button class="use" type="button" data-i="${i}">Использовать</button></div></article>`).join('');
+const mark = i => {
+  const a = $('#c' + i); if (!a) return;
+  a.classList.add('used');
+  a.querySelector('.use').textContent = 'Активирован';
+  a.querySelector('p').textContent = 'Покажи мне этот купон, и я его исполню.';
+};
+Object.keys(used).forEach(mark);
+tix.addEventListener('click', e => {
+  const b = e.target.closest('.use'); if (!b) return;
+  const i = b.dataset.i; if (used[i]) return;
+  used[i] = 1;
+  try { localStorage.setItem('bday-coupons', JSON.stringify(used)); } catch (err) {}
+  mark(i); burstAt(b, 40, 'mix', 0);
+});
+
+/* finale */
+{
+  const t = new Date(), [y, m, d] = SINCE;
+  const days = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(y, m - 1, d)) / 864e5);
+  $('#since').innerHTML = `Мы вместе с 30 августа 2024 года, это уже<b>${days} ${plural(days, ['день', 'дня', 'дней'])}</b>`;
+}
+let hugs = 0;
+const hug = $('#hug'), hc = $('#hugs');
+hug.addEventListener('click', () => { hugs++; hc.textContent = `Обнимашек отправлено: ${hugs}`; burstAt(hug, 26, 'love'); });
+}
+</script>
+</body>
+</html>
